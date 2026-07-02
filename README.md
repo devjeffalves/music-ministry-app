@@ -8,7 +8,7 @@ O **Music Ministry** é um sistema completo desenvolvido para auxiliar igrejas e
 
 ### 1. Autenticação e Perfis (RBAC - Role Based Access Control)
 O sistema possui controle de acesso por perfis, garantindo que as ações sensíveis sejam feitas apenas pelos responsáveis.
-- **Admin (Líder):** Tem acesso irrestrito. Pode criar, editar e excluir qualquer escala, qualquer música do repertório, e gerenciar qualquer membro do sistema.
+- **Admin (Líder):** Tem acesso irrestrito. Pode criar, editar e excluir qualquer escala, qualquer música do repertório, e gerenciar qualquer membro do sistema. Além disso, pode promover outros membros a Administrador.
 - **Member (Membro/Músico):** Possui acesso restrito. Pode visualizar as escalas e repertórios. Pode adicionar suas próprias músicas ao repertório (editando e excluindo as que ele próprio criou) e pode editar exclusivamente o seu próprio perfil para sinalizar as suas datas indisponíveis.
 
 ### 2. Gestão de Integrantes (Músicos)
@@ -41,6 +41,7 @@ O sistema utiliza o Firebase Authentication para a criação de contas de forma 
 O sistema possui uma regra inteligente de inicialização no Backend:
 1. **O primeiro usuário a criar uma conta no sistema será promovido automaticamente a Administrador (`admin`).**
 2. Se você é o líder do ministério, seja o primeiro a acessar a tela "Ainda não tem conta? Cadastre-se" e crie sua conta. Você terá acesso total automaticamente.
+3. Para adicionar novos líderes (Admins), basta acessar o seu perfil (clicando no seu nome no canto superior direito), selecionar **Gerenciar Usuários** e promover os perfis desejados de "Member" para "Admin".
 
 ### Como registrar os Músicos (Membros)?
 Todos os usuários que criarem contas **após o primeiro usuário** receberão automaticamente o perfil de Membro (`member`). 

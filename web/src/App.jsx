@@ -5,6 +5,7 @@ import MusiciansPage from "./pages/MusiciansPage";
 import RepertoirePage from "./pages/RepertoirePage";
 import SchedulePage from "./pages/SchedulesPage";
 import ToneDetectorPage from "./pages/ToneDetectorPage";
+import UsersPage from "./pages/UsersPage";
 import MobileTabBar from "./components/layout/MobileTabBar";
 import LoginPage from "./pages/LoginPage";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
@@ -33,6 +34,7 @@ function AuthenticatedApp() {
           <Route path="/repertoire" element={<RepertoirePage />} />
           <Route path="/schedule" element={<SchedulePage />} />
           <Route path="/detector" element={<ToneDetectorPage />} />
+          <Route path="/users" element={<UsersPage />} />
         </Routes>
       </div>
       <MobileTabBar />

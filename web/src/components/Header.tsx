@@ -152,6 +152,17 @@ const Header: React.FC = () => {
 
                     {menuOpen && (
                         <div className="absolute right-0 mt-2 w-44 bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden animate-fadeIn z-50">
+                            
+                            {isAdmin && (
+                                <NavLink
+                                    to="/users"
+                                    className="flex items-center gap-2 px-4 py-3 text-sm text-slate-200 hover:bg-purple-700/60 transition-all text-left"
+                                >
+                                    <Users size={16} className="text-purple-400" />
+                                    Gerenciar Usuários
+                                </NavLink>
+                            )}
+                            
                             <button
                                 className="flex w-full items-center gap-2 px-4 py-3 text-sm text-slate-200 hover:bg-red-700/60 transition-all text-left"
                                 onClick={handleLogout}

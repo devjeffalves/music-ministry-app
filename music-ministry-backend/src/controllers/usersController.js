@@ -34,3 +34,29 @@ export const createUserProfile = async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 };
+
+export const getAllUsers = async (req, res) => {
+    try {
+        const snapshot = await collection.get();
+        const users = snapshot.docs.map(doc => ({ uid: doc.id, ...doc.data() }));
+        res.json(users);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+export const updateUserRole = async (req, res) => {
+    try {
+        const { uid } = req.params;
+        const { role } = req.body;
+        
+        if (!["admin", "member"].includes(role)) {
+            return res.status(400).json({ error: "Invalid role" });
+        }
+
+        await collection.doc(uid).update({ role });
+        res.json({ message: "Role updated successfully" });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
